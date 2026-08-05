@@ -16,23 +16,27 @@ _____
 * **Why it matters:** This long hold period gives an Analog-to-Digital Converter (ADC) downstream enough steady time to accurately measure the voltage before the next sample arrives.
 
 _______
+# Sampling a 1kHz Sine Wave with a 10kHz Sampling Frequency 
 <img width="1476" height="832" alt="image" src="https://github.com/user-attachments/assets/11b0b3d4-ed04-4855-b1a9-1672a5cfa80e" />
 
 
 ### Sample-and-Hold Output & Nyquist Criterion
 
-* **Final Result ($V_{in}$ vs $V_{out}$):** Combining your $10\text{ kHz}$ clock signal with a $1\text{ kHz}$ sine wave input ($V_{in}$) produces a staircase waveform.
-  * **The Smooth Wave ($V_{in}$ - Orange Line):** The continuous, smooth sinusoidal wave from your signal generator.
-  * **The Stepped Wave ($V_{out}$ - Blue Line):** The output of your sample-and-hold circuit, appearing as a series of flat steps.
-* **Why it looks like stairs:**
-  * *Tracking:* When the clock is high, the NMOS transistors turn on and quickly sample the exact voltage of the smooth sine wave.
-  * *Holding:* When the clock is low, the transistors turn off, and the capacitor holds that voltage steady until the next sample is taken.
--------
-* **Nyquist Criterion & Equation:**
-  * The Nyquist theorem states that the sampling frequency ($f_s$) must be strictly greater than twice the highest frequency component ($f_{max}$) of the input signal to avoid aliasing:
-    $$\omega_s > 2 f_{max}$$
-    or 
+### Sample-and-Hold & Nyquist Summary
+
+* **How It Works:** Combining a $10\text{ kHz}$ clock with a $1\text{ kHz}$ sine wave ($V_{in}$) creates a staircase wave ($V_{out}$) because the circuit alternately samples the voltage when the clock is high and holds it steady when the clock is low.
+* **Nyquist Criterion:** To prevent aliasing, the sampling frequency ($f_s$) must be at least twice the input frequency ($f_{max}$):
     $$f_s \ge 2 f_{max}$$
-  * In your setup, $f_s = 10\text{ kHz}$ and $f_{max} = 1\text{ kHz}$. Plugging this into the equation:
+* **Setup:** With $f_s = 10\text{ kHz}$ and $f_{max} = 1\text{ kHz}$, the equation evaluates to:
     $$10\text{ kHz} \ge 2(1\text{ kHz}) \implies 10\text{ kHz} \ge 2\text{ kHz}$$
-  * Because $10\text{ kHz}$ is well above $2\text{ kHz}$, it easily satisfies the Nyquist criterion, ensuring enough data points are captured to accurately reconstruct the signal.
+    Because $10\text{ kHz}$ is well above $2\text{ kHz}$, it easily satisfies the rule and correctly captures the signal.
+ 
+ ______
+ # Aliasing 
+ Trying to sample a 9kHz sine wave with a 10kHz sampling frequency. 
+
+<img width="1312" height="737" alt="image" src="https://github.com/user-attachments/assets/23f45da5-f3d1-49a7-bb84-a1d7107cb648" />
+
+When the input frequency exceeds half of the sampling rate, the Nyquist criteria fails, causing aliasing where the signal is distorted and misrepresented.
+
+
