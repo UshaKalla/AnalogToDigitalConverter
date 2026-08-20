@@ -1,4 +1,4 @@
-# Spectrum Analyzers for Waves
+# Spectrum Analyzers for Waves FFT
 Spectrum analyzers are essentially tools that help determine how many frequencies exist in a wave. 
 # Generic Sine Wave:
 
